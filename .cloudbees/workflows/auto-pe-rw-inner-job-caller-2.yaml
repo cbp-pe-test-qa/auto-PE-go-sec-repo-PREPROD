@@ -1,0 +1,12 @@
+apiVersion: automation.cloudbees.io/v1alpha1
+kind: workflow
+name: auto-pe-rw-inner-job-caller-2
+on:
+  workflow_dispatch: {}
+permissions:
+  scm-token-own: read
+  scm-token-org: read
+  id-token: write
+jobs:
+  another-call:
+    uses: .cloudbees/workflows/auto-pe-rw-inner-job-local.yaml
